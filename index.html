@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borsa Takip</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wavy-wrapper">
+        <canvas id="wavy-canvas"></canvas>
+    </div>
+
+    <div class="app-container relative-content">
+        <header>
+            <h1>Borsa Takip</h1>
+            <p>Güncel Piyasa Verileri & Analizler</p>
+            <div class="search-container">
+                <input type="text" id="ticker-search" placeholder="Hisse Senedi Ticker Girin (Örn: TSLA)..." />
+                <button id="search-btn">Ara</button>
+                <button id="add-btn">Ekle</button>
+                <button id="reset-btn" class="hidden">Tümünü Göster</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="loading" class="loading">Borsa verileri ve haberler yükleniyor...</div>
+            <div id="stocks-container" class="stocks-list">
+                <!-- Grouped stock rows will be injected here -->
+            </div>
+
+            <div id="details-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h2 id="modal-title"></h2>
+
+                    <div class="modal-body">
+                        <section class="general-info panel" style="grid-column: 1 / -1;">
+                            <h3>Genel Piyasa Verileri</h3>
+                            <div id="general-content"></div>
+                        </section>
+                        <section class="analyst-insights panel" style="grid-column: 1 / -1;">
+                            <h3>Analist Fikirleri & Hedef Fiyat</h3>
+                            <div id="analyst-content"></div>
+                        </section>
+                        <section class="news-insights panel" style="grid-column: 1 / -1;">
+                            <h3>Son Güncel Haberler</h3>
+                            <div id="news-content"></div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="wavy-background.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
